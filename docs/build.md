@@ -39,7 +39,7 @@ npm run build
 npm run build:win
 ```
 
-产物保存在 `release/`. 这个命令固定 `--publish never`, 只在本地生成文件. `latest.yml` 和 `.blockmap` 需要与同一次构建的安装包一起上传, 安装版才能检查并下载更新. 发布步骤见 [AGENTS.md](../AGENTS.md).
+产物保存在 `release/`. 这个命令固定 `--publish never`, 只在本地生成文件. `latest.yml` 和 `.blockmap` 需要与同一次构建的安装包一起上传, 安装版才能检查并下载更新. 发布步骤见[发布流程](dev/release.md).
 
 | 文件 | 用途 |
 | --- | --- |

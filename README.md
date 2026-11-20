@@ -1,39 +1,28 @@
 # Harness Align
 
-## 目录
+Harness Align 是一款面向 Windows 的编码助手配置管理桌面应用. 你可以在同一个窗口里集中维护规则, Subagent, Skills 和助手配置文件, 按助手生成并安全部署到本地目录, 并通过 GitHub 私有仓库在多台设备间同步.
 
-- [这是什么](#这是什么)
-- [主要功能](#主要功能)
-- [使用文档](#使用文档)
+## 核心功能
 
-## 这是什么
+- **公共规则与可切换 Layer**: 集中编写共用规则并按助手指定生效范围; 通过 Layer 管理可切换的场景规则组合与顺序.
+- **跨助手 Subagent 管理**: 共享一份 Subagent 正文, 分别配置各助手的参数, 自动输出各助手对应的格式与目录.
+- **内置预设与自定义助手**: 首次启动自动识别本机已有助手目录, 支持从常见编码助手预设快速添加或自由自定义路径与格式.
+- **Skills 发现与管理**: 从 GitHub 仓库发现, 安装和审阅更新 Skills, 或导入本机已有 Skills, 统一管理与部署.
+- **可控的生成与部署**: 先预览生成内容与目标变更差异再执行部署, 仅更新本机已存在的助手目录, 保留你的额外文件并对外部修改提供确认保护.
+- **多设备 GitHub 同步**: 连接 GitHub 私有仓库即可在多台设备间同步配置, Skills 与助手额外配置文件, 支持可视化差异对照, 冲突选择与逐项还原.
+- **内建预览与自动更新**: 编辑区支持 Markdown 源码与预览切换; Windows 安装版内置新版本检查与一键更新.
 
-<img src="build/icon.png" alt="Harness Align logo" width="96" height="96" />
+## 快速开始
 
-Harness Align 是一款管理编码助手配置的 Windows 桌面应用. 你可以在一个窗口里维护规则, Subagent 和 Skills, 为 Cursor, Codex, OpenCode 等助手生成配置, 再部署到各自的目录.
-
-如果你同时使用多个编码助手, 可以把共用规则放在一起维护, 按助手选择适用内容, 并保留各自的 Subagent 配置格式. 多台设备之间也可以通过 GitHub 私有仓库同步这些配置.
-
-## 主要功能
-
-- 编辑公共规则, 按助手指定适用范围. 用 Layer 保存可切换的规则选项, 调整组合和顺序.
-- 为 Subagent 维护一份共享正文, 分别编辑各助手的参数, 生成 TOML 或带 YAML metadata 的 Markdown 文件.
-- 从内置 Harness 预设快速添加助手, 或创建空白自定义配置; 名称、路径和输出格式仍可编辑, 首次保存时启用已有规则和 Agents.
-- 从 GitHub 发现和安装 Skills, 检查更新, 或导入本机已有 Skills.
-- Markdown 正文支持源码与预览切换和 YAML frontmatter 展示, 可以查看未保存的内容, 保留光标位置和撤销记录.
-- 生成后查看规则文件和 Subagent 文件, 再部署到已存在的助手目录. 每个助手可以自定义规则文件名和 Subagent 目录. 共享规则和 Skills 一并部署.
-- 同步助手的额外配置文件. 在外部编辑后, 一次 Sync 审阅即可采集修改、同步 GitHub 并应用到本机; 停止同步会保留各设备的实际文件.
-- 在多台设备间同步配置, 预览差异, 选择冲突版本, 或将某项本地修改还原为远端版本.
-- 在安装版的 Settings 中检查最新正式版, 下载并安装升级. 配置, 主题和同步凭据会保留.
+1. 前往 [GitHub Releases](https://github.com/SnowyLake/HarnessAlign/releases) 下载最新的 Windows 安装包并安装 (自带运行环境, 无需安装 Node.js 或 npm).
+2. 启动应用即可自动加载或初始化 `%USERPROFILE%\.harness-align` 配置目录; 如存在旧版 `.halign` 目录会自动迁移.
 
 ## 使用文档
 
-首次使用可以从[上手与日常操作](docs/usage.md)开始. Windows 安装版不需要 Node.js 或 npm.
-
 | 文档 | 内容 |
 | --- | --- |
-| [上手与日常操作](docs/usage.md) | 安装, 编辑与保存, 生成与部署, 日志和网络问题 |
-| [配置参考](docs/configuration.md) | 配置目录, Harness 字段, Rules, Layer 和 Subagent 格式 |
-| [Skills 管理](docs/skills.md) | 添加来源, 安装与更新, 本地导入, 部署范围 |
-| [GitHub 多设备同步](docs/github-sync.md) | 连接仓库, 首次同步, 冲突处理, 逐项还原和中断恢复 |
-| [从源码运行与构建](docs/build.md) | 环境要求, 启动命令, 验证和 Windows 打包 |
+| [上手与日常操作](docs/usage.md) | 安装与首次启动, 应用更新, 编辑保存, 生成部署与问题排查 |
+| [配置参考](docs/configuration.md) | 配置目录结构, Harness 预设与字段, Rules, Layer, Subagent 与额外文件 |
+| [Skills 管理](docs/skills.md) | 登记仓库来源, 发现安装, 审阅更新, 本机导入与部署范围 |
+| [GitHub 多设备同步](docs/github-sync.md) | 连接私有仓库, 首次初始化, 差异对照与冲突处理, 逐项还原与中断恢复 |
+| [从源码运行与构建](docs/build.md) | 本地源码运行, 验证命令与 Windows 安装包构建 |
