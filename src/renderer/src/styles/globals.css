@@ -36,6 +36,17 @@ select {
     font: inherit;
 }
 
+/* WHY: Keep selection enabled globally so logs, paths, diffs, and previews stay copyable; disable only chrome and drag handles. */
+.app-topbar,
+.app-sider-navigation,
+.workspace-tree-row,
+.workspace-layer-group-title,
+.harness-card-mark,
+.harness-card-stats dt,
+.file-browser-group {
+    user-select: none;
+}
+
 .app-shell {
     height: 100%;
     min-height: 0;
@@ -636,6 +647,7 @@ select {
     min-width: 0;
     flex: 1;
     margin: 3px 8px;
+    user-select: text;
 }
 
 .workspace-tree-dirty {
